@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-200449-516C-ShannonGreedyBinaryRowsAvoidingKnightMovesBetweenZeros",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bbee02628c24619b4f04ad8db72a8be9a4130316ccedae8e3caf1625fb97b1da",
+      "source": {
+        "revision": "c695194ed9d276ef33a2c83fd765da4e98699b26",
+        "path": "README.md",
+        "sha256": "74c76d32108383c8cdf1d4e62244f8ddec101b768030074dcfd0a4fbd760ffda",
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A397519, revision twelve, lines five through seven, conjecture on line seven. The example starts at zero on line twelve.",
+        "prior_credit": "Scott R. Shannon proposed the conjecture and supplied the table in A397519. His rule modifies Rémy Sigrist’s restriction on ones in A394166. Michael S. Branicky contributed a generator. In Open Math Agents, Alienchisel stated the question, survexman established existence and gave a reduction, and ANaka proved the step for values that are compatible at arbitrarily late rows. Aeronix-Liu and mohui666 proposed further criteria. The latter also gave a bound for a restricted family."
+      },
+      "reading": {
+        "en": {
+          "statement": "Build a sequence $a(0),a(1),\\ldots$ one row at a time. In row $n$ write the ordinary binary expansion of $a(n)$, with its units bit in column $0$ and the bit for $2^j$ in column $j$. Write zero as a single $0$. Leave the cells beyond the most significant bit empty.\n\nAt each row choose the least nonnegative integer not used in an earlier row for which no two displayed zeros are a knight’s move apart. In other words, two zeros may not have absolute differences in row and column indices equal to $(1,2)$ or $(2,1)$.\n\nDoes every nonnegative integer occur in this sequence?\n\nThe first rows give $0,1,2,3,6,4,7,15,5$. To see why $6$ follows $3$, the zero in column $0$ of row $2$ forbids a zero in column $1$ of row $4$. Both $4=(100)_2$ and $5=(101)_2$ have a zero there, while $6=(110)_2$ is allowed.",
+          "title": "Do binary rows with no two zeros a knight’s move apart eventually use every nonnegative integer?",
+          "value": "The rule always produces another unused row. The question asks whether this process also reaches each prescribed value, even those with many zero bits."
+        },
+        "zh": {
+          "statement": "从第 $0$ 行开始逐行构造数列 $a(0),a(1),\\ldots$。在第 $n$ 行写下 $a(n)$ 的通常二进制表示，个位在第 $0$ 列，权值为 $2^j$ 的位在第 $j$ 列。数字零只写一个 $0$，最高位以外的格子留空。\n\n每一行都选取此前尚未用过、又能使任意两个已写出的零不相隔一个马步的最小非负整数。也就是说，两个零所在的行号之差与列号之差分别取绝对值后，不能组成 $(1,2)$ 或 $(2,1)$。\n\n这个数列会取遍所有非负整数吗？\n\n数列开头是 $0,1,2,3,6,4,7,15,5$。为什么 $3$ 之后选 $6$？第 $2$ 行第 $0$ 列的零使第 $4$ 行第 $1$ 列不能写零。$4=(100)_2$ 和 $5=(101)_2$ 在这一列都是零，而 $6=(110)_2$ 符合条件。",
+          "title": "逐行选数使二进制中的零互不相隔马步，能取遍非负整数吗？",
+          "value": "每一步都能找到新的数。猜想进一步要求每个指定的数最终都被选中，即使它的二进制表示中含有许多个零。"
+        }
+      }
+    }
+  }
 }
