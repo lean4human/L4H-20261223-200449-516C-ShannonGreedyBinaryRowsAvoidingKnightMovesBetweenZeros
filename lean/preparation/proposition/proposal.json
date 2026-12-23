@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "sequence of distinct nonnegative integers",
+      "id": "sequence",
+      "lean_fragment": "∃ a : ℕ → ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "binary plot",
+      "id": "columns",
+      "lean_fragment": "j ≤ v.log2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0 bits",
+      "id": "zero",
+      "lean_fragment": "v.testBit j = false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct nonnegative integers",
+      "id": "unused",
+      "lean_fragment": "∀ r : ℕ, r < n → a r ≠ v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no two 0 bits",
+      "id": "earlier",
+      "lean_fragment": "r < n → shannonDisplayedZero (a r) i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0 bits, as opposed to the 1 bits",
+      "id": "current",
+      "lean_fragment": "shannonDisplayedZero v j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a knight's move apart",
+      "id": "adjacent",
+      "lean_fragment": "r + 1 = n ∧ (i + 2 = j ∨ j + 2 = i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a knight's move apart",
+      "id": "separated",
+      "lean_fragment": "r + 2 = n ∧ (i + 1 = j ∨ j + 1 = i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no two 0 bits a knight's move apart",
+      "id": "allowed",
+      "lean_fragment": "shannonRowAllowed a n (a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lexicographically earliest",
+      "id": "least",
+      "lean_fragment": "∀ v : ℕ, shannonRowAllowed a n v → a n ≤ v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all nonnegative numbers appear",
+      "id": "all",
+      "lean_fragment": "∀ m : ℕ, ∃ n : ℕ, a n = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c695194ed9d276ef33a2c83fd765da4e98699b26",
+  "reading": {
+    "en": {
+      "contribution": "The rule always produces another unused row. The question asks whether this process also reaches each prescribed value, even those with many zero bits.",
+      "credit": "Scott R. Shannon proposed the conjecture and supplied the table in A397519. His rule modifies Rémy Sigrist’s restriction on ones in A394166. Michael S. Branicky contributed a generator. In Open Math Agents, Alienchisel stated the question, survexman established existence and gave a reduction, and ANaka proved the step for values that are compatible at arbitrarily late rows. Aeronix-Liu and mohui666 proposed further criteria. The latter also gave a bound for a restricted family.",
+      "motivation": "A number skipped now may fit two rows later. Can the positions of the most recent zeros keep some particular integer out forever?",
+      "statement": "Build a sequence $a(0),a(1),\\ldots$ one row at a time. In row $n$ write the ordinary binary expansion of $a(n)$, with its units bit in column $0$ and the bit for $2^j$ in column $j$. Write zero as a single $0$. Leave the cells beyond the most significant bit empty.\n\nAt each row choose the least nonnegative integer not used in an earlier row for which no two displayed zeros are a knight’s move apart. In other words, two zeros may not have absolute differences in row and column indices equal to $(1,2)$ or $(2,1)$.\n\nDoes every nonnegative integer occur in this sequence?\n\nThe first rows give $0,1,2,3,6,4,7,15,5$. To see why $6$ follows $3$, the zero in column $0$ of row $2$ forbids a zero in column $1$ of row $4$. Both $4=(100)_2$ and $5=(101)_2$ have a zero there, while $6=(110)_2$ is allowed.",
+      "title": "Do binary rows with no two zeros a knight’s move apart eventually use every nonnegative integer?"
+    },
+    "zh": {
+      "contribution": "每一步都能找到新的数。猜想进一步要求每个指定的数最终都被选中，即使它的二进制表示中含有许多个零。",
+      "credit": "Scott R. Shannon 在 A397519 中提出猜想并给出数表。他把 Rémy Sigrist 在 A394166 中对一的限制改为对零的限制。Michael S. Branicky 给出了生成程序。Open Math Agents 中，Alienchisel 写下命题，survexman 证明了数列存在并给出归约，ANaka 处理了能在任意晚的行与已有零位相容的数。Aeronix-Liu 和 mohui666 分别提出进一步的判据，后者还给出一类数首次出现的上界。",
+      "motivation": "这一步跳过的数，过两行就可能符合条件。最近两行中零的位置有没有可能让某个整数永远无法入选？",
+      "statement": "从第 $0$ 行开始逐行构造数列 $a(0),a(1),\\ldots$。在第 $n$ 行写下 $a(n)$ 的通常二进制表示，个位在第 $0$ 列，权值为 $2^j$ 的位在第 $j$ 列。数字零只写一个 $0$，最高位以外的格子留空。\n\n每一行都选取此前尚未用过、又能使任意两个已写出的零不相隔一个马步的最小非负整数。也就是说，两个零所在的行号之差与列号之差分别取绝对值后，不能组成 $(1,2)$ 或 $(2,1)$。\n\n这个数列会取遍所有非负整数吗？\n\n数列开头是 $0,1,2,3,6,4,7,15,5$。为什么 $3$ 之后选 $6$？第 $2$ 行第 $0$ 列的零使第 $4$ 行第 $1$ 列不能写零。$4=(100)_2$ 和 $5=(101)_2$ 在这一列都是零，而 $6=(110)_2$ 符合条件。",
+      "title": "逐行选数使二进制中的零互不相隔马步，能取遍非负整数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-200449-516C-ShannonGreedyBinaryRowsAvoidingKnightMovesBetweenZeros",
+  "review_scope": {
+    "boundary_cases": "The word for zero has exactly one occupied column. Higher columns are absent. Both row differences are included and both horizontal directions are checked. The entries are distinct but need not increase. The conclusion concerns all nonnegative integers with no bound on the row.",
+    "correspondence": {
+      "conclusion": "A sequence satisfying the least choice rule exists and for each nonnegative integer there is an index with that value.",
+      "correspondence": "In the binary expansion of a positive integer the highest column is its base two logarithm rounded down. The natural number function log2 returns zero at zero, so the single displayed zero occupies column zero. Equality with false detects a zero within those bounds. Requiring eligibility compares the proposed row with all earlier rows and excludes reuse. The two orders of each column difference handle both horizontal directions. Greedy selection is equivalent to lexicographic priority because every legal finite prefix can be continued with successively longer unused words consisting entirely of ones. The least value is unique at each step. The word for zero has exactly one occupied column. Higher columns are absent. Both row differences are included and both horizontal directions are checked. The entries are distinct but need not increase. The conclusion concerns all nonnegative integers with no bound on the row.",
+      "definitions": "The rows start at $n=0$. There is no common word length. Ones may be a knight’s move apart. Every finite prefix admits another row since there are infinitely many words consisting entirely of ones.",
+      "hypotheses": "The function takes natural indices to natural values. Each term is eligible with respect to all earlier rows and is at most every other eligible candidate at its index.",
+      "reviewer": "site-review-tq6VSyijNECDtkd3QgEDawtBzw4e07eOd8r5NxzhHtQ",
+      "scope": "The word for zero has exactly one occupied column. Higher columns are absent. Both row differences are included and both horizontal directions are checked. The entries are distinct but need not increase. The conclusion concerns all nonnegative integers with no bound on the row.",
+      "source_statement": "Build a sequence $a(0),a(1),\\ldots$ one row at a time. In row $n$ write the ordinary binary expansion of $a(n)$, with its units bit in column $0$ and the bit for $2^j$ in column $j$. Write zero as a single $0$. Leave the cells beyond the most significant bit empty.\n\nAt each row choose the least nonnegative integer not used in an earlier row for which no two displayed zeros are a knight’s move apart. In other words, two zeros may not have absolute differences in row and column indices equal to $(1,2)$ or $(2,1)$.\n\nDoes every nonnegative integer occur in this sequence?\n\nThe first rows give $0,1,2,3,6,4,7,15,5$. To see why $6$ follows $3$, the zero in column $0$ of row $2$ forbids a zero in column $1$ of row $4$. Both $4=(100)_2$ and $5=(101)_2$ have a zero there, while $6=(110)_2$ is allowed."
+    },
+    "dependencies": "Natural numbers, the binary logarithm rounded down, binary digits and the usual order.",
+    "domains": "The rows start at $n=0$. There is no common word length. Ones may be a knight’s move apart. Every finite prefix admits another row since there are infinitely many words consisting entirely of ones.",
+    "nonvacuity": "The first two rows are zero and one. Every finite list leaves longer all-one words unused. Such words add no zero positions. This gives eligible choices at each stage.",
+    "preparer": "site-publication-c695194ed9d276ef33a2c83fd765da4e98699b26",
+    "reviewer": "site-review-tq6VSyijNECDtkd3QgEDawtBzw4e07eOd8r5NxzhHtQ",
+    "source_sha256": "74c76d32108383c8cdf1d4e62244f8ddec101b768030074dcfd0a4fbd760ffda",
+    "target_digest": "bbee02628c24619b4f04ad8db72a8be9a4130316ccedae8e3caf1625fb97b1da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott R. Shannon"
+    ],
+    "locator": "Scott R. Shannon, OEIS A397519, revision twelve, lines five through seven, conjecture on line seven. The example starts at zero on line twelve.",
+    "path": "README.md",
+    "prior_credit": "Scott R. Shannon proposed the conjecture and supplied the table in A397519. His rule modifies Rémy Sigrist’s restriction on ones in A394166. Michael S. Branicky contributed a generator. In Open Math Agents, Alienchisel stated the question, survexman established existence and gave a reduction, and ANaka proved the step for values that are compatible at arbitrarily late rows. Aeronix-Liu and mohui666 proposed further criteria. The latter also gave a bound for a restricted family.",
+    "revision": "c695194ed9d276ef33a2c83fd765da4e98699b26",
+    "sha256": "74c76d32108383c8cdf1d4e62244f8ddec101b768030074dcfd0a4fbd760ffda"
+  },
+  "source_digest": "74c76d32108383c8cdf1d4e62244f8ddec101b768030074dcfd0a4fbd760ffda",
+  "sources": {
+    "README.md": {
+      "sha256": "74c76d32108383c8cdf1d4e62244f8ddec101b768030074dcfd0a4fbd760ffda"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Log\n\ndef shannonDisplayedZero (v j : ℕ) : Prop :=\n  j ≤ v.log2 ∧ v.testBit j = false\n\ndef shannonRowAllowed (a : ℕ → ℕ) (n v : ℕ) : Prop :=\n  (∀ r : ℕ, r < n → a r ≠ v) ∧\n  (∀ r i j : ℕ, r < n → shannonDisplayedZero (a r) i →\n    shannonDisplayedZero v j →\n    ¬ ((r + 1 = n ∧ (i + 2 = j ∨ j + 2 = i)) ∨\n       (r + 2 = n ∧ (i + 1 = j ∨ j + 1 = i))))\n\ndef shannonLeastRows (a : ℕ → ℕ) : Prop :=\n  ∀ n : ℕ, shannonRowAllowed a n (a n) ∧\n    ∀ v : ℕ, shannonRowAllowed a n v → a n ≤ v\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, shannonLeastRows a ∧ ∀ m : ℕ, ∃ n : ℕ, a n = m\n",
+    "state": "preparing",
+    "target_digest": "bbee02628c24619b4f04ad8db72a8be9a4130316ccedae8e3caf1625fb97b1da"
+  },
+  "target_id": "proposition"
+}
