@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bbee02628c24619b4f04ad8db72a8be9a4130316ccedae8e3caf1625fb97b1da",
-      "source": {
-        "revision": "c695194ed9d276ef33a2c83fd765da4e98699b26",
-        "path": "README.md",
-        "sha256": "74c76d32108383c8cdf1d4e62244f8ddec101b768030074dcfd0a4fbd760ffda",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "Scott R. Shannon, OEIS A397519, revision twelve, lines five through seven, conjecture on line seven. The example starts at zero on line twelve.",
-        "prior_credit": "Scott R. Shannon proposed the conjecture and supplied the table in A397519. His rule modifies Rémy Sigrist’s restriction on ones in A394166. Michael S. Branicky contributed a generator. In Open Math Agents, Alienchisel stated the question, survexman established existence and gave a reduction, and ANaka proved the step for values that are compatible at arbitrarily late rows. Aeronix-Liu and mohui666 proposed further criteria. The latter also gave a bound for a restricted family."
-      },
       "reading": {
         "en": {
           "statement": "Build a sequence $a(0),a(1),\\ldots$ one row at a time. In row $n$ write the ordinary binary expansion of $a(n)$, with its units bit in column $0$ and the bit for $2^j$ in column $j$. Write zero as a single $0$. Leave the cells beyond the most significant bit empty.\n\nAt each row choose the least nonnegative integer not used in an earlier row for which no two displayed zeros are a knight’s move apart. In other words, two zeros may not have absolute differences in row and column indices equal to $(1,2)$ or $(2,1)$.\n\nDoes every nonnegative integer occur in this sequence?\n\nThe first rows give $0,1,2,3,6,4,7,15,5$. To see why $6$ follows $3$, the zero in column $0$ of row $2$ forbids a zero in column $1$ of row $4$. Both $4=(100)_2$ and $5=(101)_2$ have a zero there, while $6=(110)_2$ is allowed.",
@@ -35,7 +23,43 @@
           "title": "逐行选数使二进制中的零互不相隔马步，能取遍非负整数吗？",
           "value": "每一步都能找到新的数。猜想进一步要求每个指定的数最终都被选中，即使它的二进制表示中含有许多个零。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The word for zero has exactly one occupied column. Higher columns are absent. Both row differences are included and both horizontal directions are checked. The entries are distinct but need not increase. The conclusion concerns all nonnegative integers with no bound on the row.",
+        "correspondence": {
+          "conclusion": "A sequence satisfying the least choice rule exists and for each nonnegative integer there is an index with that value.",
+          "correspondence": "In the binary expansion of a positive integer the highest column is its base two logarithm rounded down. The natural number function log2 returns zero at zero, so the single displayed zero occupies column zero. Equality with false detects a zero within those bounds. Requiring eligibility compares the proposed row with all earlier rows and excludes reuse. The two orders of each column difference handle both horizontal directions. Greedy selection is equivalent to lexicographic priority because every legal finite prefix can be continued with successively longer unused words consisting entirely of ones. The least value is unique at each step. The word for zero has exactly one occupied column. Higher columns are absent. Both row differences are included and both horizontal directions are checked. The entries are distinct but need not increase. The conclusion concerns all nonnegative integers with no bound on the row.",
+          "definitions": "The rows start at $n=0$. There is no common word length. Ones may be a knight’s move apart. Every finite prefix admits another row since there are infinitely many words consisting entirely of ones.",
+          "hypotheses": "The function takes natural indices to natural values. Each term is eligible with respect to all earlier rows and is at most every other eligible candidate at its index.",
+          "reviewer": "site-review-tq6VSyijNECDtkd3QgEDawtBzw4e07eOd8r5NxzhHtQ",
+          "scope": "The word for zero has exactly one occupied column. Higher columns are absent. Both row differences are included and both horizontal directions are checked. The entries are distinct but need not increase. The conclusion concerns all nonnegative integers with no bound on the row.",
+          "source_statement": "Build a sequence $a(0),a(1),\\ldots$ one row at a time. In row $n$ write the ordinary binary expansion of $a(n)$, with its units bit in column $0$ and the bit for $2^j$ in column $j$. Write zero as a single $0$. Leave the cells beyond the most significant bit empty.\n\nAt each row choose the least nonnegative integer not used in an earlier row for which no two displayed zeros are a knight’s move apart. In other words, two zeros may not have absolute differences in row and column indices equal to $(1,2)$ or $(2,1)$.\n\nDoes every nonnegative integer occur in this sequence?\n\nThe first rows give $0,1,2,3,6,4,7,15,5$. To see why $6$ follows $3$, the zero in column $0$ of row $2$ forbids a zero in column $1$ of row $4$. Both $4=(100)_2$ and $5=(101)_2$ have a zero there, while $6=(110)_2$ is allowed."
+        },
+        "dependencies": "Natural numbers, the binary logarithm rounded down, binary digits and the usual order.",
+        "domains": "The rows start at $n=0$. There is no common word length. Ones may be a knight’s move apart. Every finite prefix admits another row since there are infinitely many words consisting entirely of ones.",
+        "evidence": {
+          "audit_sha256": "2568ba8667b31942cc1ed5c4974df18ef366a1a036e559bfa4299f740b5901e2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e86838d3c6f8004a719acff0562c67940990d0a6bd7a6cd40d02b4235ac05a68"
+        },
+        "nonvacuity": "The first two rows are zero and one. Every finite list leaves longer all-one words unused. Such words add no zero positions. This gives eligible choices at each stage.",
+        "preparer": "site-publication-c695194ed9d276ef33a2c83fd765da4e98699b26",
+        "reviewer": "site-review-tq6VSyijNECDtkd3QgEDawtBzw4e07eOd8r5NxzhHtQ",
+        "source_sha256": "74c76d32108383c8cdf1d4e62244f8ddec101b768030074dcfd0a4fbd760ffda",
+        "target_digest": "bbee02628c24619b4f04ad8db72a8be9a4130316ccedae8e3caf1625fb97b1da"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A397519, revision twelve, lines five through seven, conjecture on line seven. The example starts at zero on line twelve.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon proposed the conjecture and supplied the table in A397519. His rule modifies Rémy Sigrist’s restriction on ones in A394166. Michael S. Branicky contributed a generator. In Open Math Agents, Alienchisel stated the question, survexman established existence and gave a reduction, and ANaka proved the step for values that are compatible at arbitrarily late rows. Aeronix-Liu and mohui666 proposed further criteria. The latter also gave a bound for a restricted family.",
+        "revision": "c695194ed9d276ef33a2c83fd765da4e98699b26",
+        "sha256": "74c76d32108383c8cdf1d4e62244f8ddec101b768030074dcfd0a4fbd760ffda"
+      },
+      "state": "ready",
+      "target_digest": "bbee02628c24619b4f04ad8db72a8be9a4130316ccedae8e3caf1625fb97b1da"
     }
   }
 }
